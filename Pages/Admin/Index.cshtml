@@ -1,0 +1,81 @@
+@page
+@model APalavra.Web.Pages.Admin.AdminModel
+@{
+    ViewData["Title"] = "Admin — Nova Palavra";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+@if (TempData["Sucesso"] != null)
+{
+    <p style="color:var(--primary); margin-bottom:16px;">✓ @TempData["Sucesso"]</p>
+}
+
+<form method="post" style="max-width:540px;">
+
+    <div style="margin-bottom:14px;">
+        <label for="Titulo"
+               style="display:block; font-size:12px; color:var(--muted);
+                      letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px;">
+            Título
+        </label>
+        <input asp-for="Titulo" id="Titulo"
+               style="width:100%; background:#0c0f0d; color:var(--text);
+                      border:1px solid var(--border); padding:9px; font-family:Georgia,serif;"
+               placeholder="Título da palavra" />
+        <span asp-validation-for="Titulo" style="color:#c0392b; font-size:12px;"></span>
+    </div>
+
+    <div style="margin-bottom:14px;">
+        <label for="CategoriaId"
+               style="display:block; font-size:12px; color:var(--muted);
+                      letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px;">
+            Categoria
+        </label>
+        <select asp-for="CategoriaId" id="CategoriaId"
+                style="width:100%; background:#0c0f0d; color:var(--text);
+                       border:1px solid var(--border); padding:9px;">
+            @foreach (var c in Model.Categorias)
+            {
+                <option value="@c.Id">@c.Nome</option>
+            }
+        </select>
+    </div>
+
+    <div style="margin-bottom:18px;">
+        <label for="Conteudo"
+               style="display:block; font-size:12px; color:var(--muted);
+                      letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px;">
+            Conteúdo <span style="font-size:11px;">(máx. 5.000 caracteres)</span>
+        </label>
+        <textarea asp-for="Conteudo" id="Conteudo" rows="8"
+                  style="width:100%; background:#0c0f0d; color:var(--text);
+                         border:1px solid var(--border); padding:9px;
+                         font-family:Georgia,serif; resize:vertical;"
+                  placeholder="Digite a reflexão..."></textarea>
+        <span asp-validation-for="Conteudo" style="color:#c0392b; font-size:12px;"></span>
+
+        @foreach (var erro in ViewData.ModelState.Values
+            .SelectMany(v => v.Errors)
+            .Where(e => !string.IsNullOrEmpty(e.ErrorMessage)))
+        {
+            <p style="color:#c0392b; font-size:12px; margin-top:4px;">@erro.ErrorMessage</p>
+        }
+    </div>
+
+    <div style="display:flex; gap:12px; align-items:center;">
+        <button type="submit"
+                style="background:var(--primary); color:var(--text); border:none;
+                       padding:10px 24px; cursor:pointer; font-family:Georgia,serif;">
+            Salvar
+        </button>
+
+        <form asp-page="/Admin/Logout" method="post" style="margin:0;">
+            <button type="submit"
+                    style="background:transparent; color:var(--muted); border:none;
+                           cursor:pointer; font-size:12px; font-family:Georgia,serif;">
+                Sair
+            </button>
+        </form>
+    </div>
+
+</form>

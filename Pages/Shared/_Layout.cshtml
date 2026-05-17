@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>@(ViewData["Title"] ?? "A Palavra")</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2f6f4f">
+
+<!-- CSS próprio — zero CDN, zero fontes externas -->
+<link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+
+<header>
+  <h1 class="cross">
+    <span>Palavras</span>
+  </h1>
+  <p>Reflexões para edificação</p>
+</header>
+
+<nav>
+  <a asp-page="/Index"
+     class="@(Context.Request.Path == "/" ? "active" : "")">
+    Início
+  </a>
+  <a asp-page="/Palavra/Index"
+     class="@(Context.Request.Path.StartsWithSegments("/Palavra") ? "active" : "")">
+    Palavra
+  </a>
+  <a asp-page="/Livro/Index"
+     class="@(Context.Request.Path.StartsWithSegments("/Livro") ? "active" : "")">
+    Livro
+  </a>
+</nav>
+
+<main>
+  @RenderBody()
+</main>
+
+<footer>
+  Somente a Deus seja a glória
+</footer>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+<script>
+  // Registro do Service Worker — suporte PWA offline
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then(reg => {
+      // Detecta nova versão do SW e notifica o usuário de forma passiva
+      reg.addEventListener('updatefound', () => {
+        const sw = reg.installing;
+        if (sw) {
+          sw.addEventListener('statechange', () => {
+            if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+              console.log('[APalavra] Nova versão disponível. Recarregue para atualizar.');
+            }
+          });
+        }
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

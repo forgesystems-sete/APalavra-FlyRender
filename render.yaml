@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: apalavra
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DatabaseProvider
+        value: SQLite
+      - key: PORT
+        value: "10000"

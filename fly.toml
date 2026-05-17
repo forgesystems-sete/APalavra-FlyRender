@@ -1,0 +1,28 @@
+# ============================================================
+# Fly.io – APalavra
+# ============================================================
+app = "apalavra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ASPNETCORE_ENVIRONMENT = "Production"
+  DatabaseProvider = "SQLite"
+  PORT = "10000"
+
+[[services]]
+  internal_port = 10000
+  protocol = "tcp"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+[mounts]
+  source = "apalavra_data"
+  destination = "/app"

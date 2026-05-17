@@ -1,0 +1,25 @@
+@page
+@model PalavraIndexModel
+
+@if (!Model.Agrupado.Any())
+{
+    <p class="texto">Nenhuma palavra cadastrada ainda.</p>
+}
+else
+{
+    @foreach (var grupo in Model.Agrupado)
+    {
+        <h2 class="section-title">@grupo.Key</h2>
+
+        @foreach (var p in grupo)
+        {
+            <div class="palavra">
+                <div class="marker"></div>
+                <div class="content">
+                    <div class="titulo">@p.Titulo</div>
+                    <div class="texto">@p.Conteudo</div>
+                </div>
+            </div>
+        }
+    }
+}
